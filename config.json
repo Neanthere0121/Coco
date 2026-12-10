@@ -1,12 +1,12 @@
 {
   "v": 1,
   "android": {
-    "latest": 96,
-    "name": "4.0.10",
-    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.0.10-96/CocoKey-4.0.10.apk",
-    "sha256": "40f461e60395a8822574bd0c992a12560f5a497ea5d49c30caa59ec2d5ee2d73",
+    "latest": 97,
+    "name": "4.1.0",
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.1.0/CocoKey-4.1.0.apk",
+    "sha256": "a5634858b008f3f7b77ca199ac0e6862e6fb25703e9d0a998e1623c515a31bd1",
     "minVersion": 0,
-    "notes": "每次打开 App 都会检查更新，有新版本就提示（从后台切回来不算）\n停用、云端开关等设置改动，下次打开 App 就生效"
+    "notes": "激活方式改为授权码：把设置 → 授权里的设备码发给发码人，收到授权码后粘贴即可（已激活的不受影响）\n修复设备被停用时 App 闪退"
   },
   "ios": {},
   "killCloud": false,
@@ -14,7 +14,14 @@
   "codes": [
     "9e23200a736e427797c22ef46511296fd8416f4a47222b9aa90bc6ec569e2f4a"
   ],
+  "revokedLicenses": [],
   "changelog": [
+    {
+      "name": "4.1.0",
+      "code": 97,
+      "date": "2026-12-10",
+      "notes": "激活方式改为授权码：把设置 → 授权里的设备码发给发码人，收到授权码后粘贴即可（已激活的不受影响）\n修复设备被停用时 App 闪退"
+    },
     {
       "name": "4.0.10",
       "code": 96,
@@ -82,7 +89,6 @@
       "notes": "更名为 Coco Key\n邀请码激活\n自动检查并安装更新"
     }
   ],
-  "seq": 1796900173,
-  "rev": 8,
-  "revokedLicenses": []
+  "seq": 1796900240,
+  "rev": 9
 }
