@@ -3,25 +3,95 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Coco Key 问题反馈</title>
+  <title>Coco Key 下载与反馈</title>
   <style>
     :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
     body { margin: 0; background: #f2f5f4; color: #182923; }
     main { box-sizing: border-box; max-width: 40rem; margin: clamp(2rem, 10vh, 6rem) auto; padding: clamp(1.5rem, 6vw, 3rem); background: #fff; border: 1px solid #dae4df; border-radius: 1.25rem; }
     h1 { margin: 0; font-size: clamp(1.75rem, 6vw, 2.5rem); }
+    h2 { margin: 0; font-size: 1.25rem; }
     p { line-height: 1.7; }
-    a { display: inline-block; padding: .75rem 1.2rem; border-radius: .65rem; background: #185b48; color: #fff; text-decoration: none; font-weight: 650; }
-    a:hover { background: #104434; }
-    a:focus-visible { outline: .2rem solid #377f67; outline-offset: .2rem; }
+    section { margin-top: 1.5rem; }
+    section + section { border-top: 1px solid #dae4df; padding-top: 1.5rem; }
+    a { color: inherit; }
+    .button { display: inline-block; padding: .75rem 1.2rem; border-radius: .65rem; background: #185b48; color: #fff; text-decoration: none; font-weight: 650; }
+    .button:hover { background: #104434; }
+    .button:focus-visible { outline: .2rem solid #377f67; outline-offset: .2rem; }
+    .button[hidden] { display: none; }
+    details { margin-top: 1rem; font-size: .875rem; }
+    code { overflow-wrap: anywhere; }
     @media (max-width: 44rem) { main { margin-inline: 1rem; } }
-    @media (prefers-color-scheme: dark) { body { background: #101b17; color: #eff7f3; } main { background: #172923; border-color: #365448; } }
+    @media (prefers-color-scheme: dark) { body { background: #101b17; color: #eff7f3; } main { background: #172923; border-color: #365448; } section + section { border-color: #365448; } }
   </style>
 </head>
 <body>
   <main>
-    <h1>Coco Key 问题反馈</h1>
-    <p>填写手机型号、Coco Key 版本和问题描述即可提交。无需登录或填写邮箱。</p>
-    <p><a href="https://tally.so/r/Z9N4LV">提交反馈</a></p>
+    <h1>Coco Key</h1>
+    <section aria-labelledby="download-heading">
+      <h2 id="download-heading">Android 下载</h2>
+      <p id="download-status" role="status">正在读取最新版本…</p>
+      <a id="download-link" class="button" hidden>下载 APK</a>
+      <details id="apk-details" hidden>
+        <summary>APK SHA-256</summary>
+        <p><code id="apk-sha"></code></p>
+      </details>
+      <p id="download-fallback" hidden><a href="https://github.com/Neanthere0121/Coco">前往 GitHub 查看安装包</a></p>
+      <noscript><p><a href="https://github.com/Neanthere0121/Coco">前往 GitHub 查看安装包</a></p></noscript>
+    </section>
+    <section aria-labelledby="feedback-heading">
+      <h2 id="feedback-heading">问题反馈</h2>
+      <p>填写手机型号、Coco Key 版本和问题描述。也可以附上日志 ZIP 和截图。</p>
+      <a href="https://tally.so/r/Z9N4LV" class="button">提交反馈</a>
+    </section>
   </main>
+  <script>
+    const configUrls = [
+      'https://raw.githubusercontent.com/Neanthere0121/Coco/main/config.json',
+      'https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@main/config.json',
+    ];
+
+    async function readRelease(configUrl) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5000);
+      try {
+        const response = await fetch(configUrl, { cache: 'no-store', signal: controller.signal });
+        if (!response.ok) throw new Error('Config unavailable');
+        const config = await response.json();
+        const apk = config.android;
+        const download = new URL(apk.url);
+        const trustedHost = ['github.com', 'raw.githubusercontent.com'].includes(download.hostname)
+          || download.hostname.endsWith('.jsdelivr.net');
+        if (!trustedHost || download.protocol !== 'https:' || !download.pathname.endsWith('.apk')
+          || !Number.isSafeInteger(apk.latest) || typeof apk.name !== 'string' || !apk.name.trim()
+          || typeof apk.sha256 !== 'string' || !/^[a-f0-9]{64}$/i.test(apk.sha256)) {
+          throw new Error('Invalid APK metadata');
+        }
+        return { apk, url: download.href, revision: Number(config.rev) || 0, sequence: Number(config.seq) || 0 };
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function showLatestRelease() {
+      const responses = await Promise.allSettled(configUrls.map(readRelease));
+      const releases = responses.filter(result => result.status === 'fulfilled').map(result => result.value);
+      releases.sort((a, b) => b.revision - a.revision || b.sequence - a.sequence || b.apk.latest - a.apk.latest);
+      const status = document.getElementById('download-status');
+      const latest = releases[0];
+      if (!latest) {
+        status.textContent = '暂时无法读取最新版本。';
+        document.getElementById('download-fallback').hidden = false;
+        return;
+      }
+      status.textContent = '当前版本 ' + latest.apk.name;
+      const link = document.getElementById('download-link');
+      link.href = latest.url;
+      link.hidden = false;
+      document.getElementById('apk-sha').textContent = latest.apk.sha256;
+      document.getElementById('apk-details').hidden = false;
+    }
+
+    showLatestRelease();
+  </script>
 </body>
 </html>
