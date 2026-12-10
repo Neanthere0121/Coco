@@ -1,12 +1,12 @@
 {
   "v": 1,
   "android": {
-    "latest": 97,
-    "name": "4.1.0",
-    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.1.0/CocoKey-4.1.0.apk",
-    "sha256": "a5634858b008f3f7b77ca199ac0e6862e6fb25703e9d0a998e1623c515a31bd1",
+    "latest": 99,
+    "name": "4.2.0",
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.2.0/CocoKey-4.2.0.apk",
+    "sha256": "6dcd81f6634451e5a8ef0f3529d3bb005d886058f4150e525eb2d988c57eb4f5",
     "minVersion": 0,
-    "notes": "激活方式改为授权码：把设置 → 授权里的设备码发给发码人，收到授权码后粘贴即可（已激活的不受影响）\n修复设备被停用时 App 闪退"
+    "notes": "授权码改为绑定「本机 + 领克账号」：激活前先登录领克账号，旧授权码需要重新获取\n账号下有多台车时由你自己选车，并标出每台车是否支持手机蓝牙钥匙\n领克云端登录请求与官方 App 对齐"
   },
   "ios": {},
   "killCloud": false,
@@ -16,6 +16,12 @@
   ],
   "revokedLicenses": [],
   "changelog": [
+    {
+      "name": "4.2.0",
+      "code": 99,
+      "date": "2026-12-10",
+      "notes": "授权码改为绑定「本机 + 领克账号」：激活前先登录领克账号，旧授权码需要重新获取\n账号下有多台车时由你自己选车，并标出每台车是否支持手机蓝牙钥匙\n领克云端登录请求与官方 App 对齐"
+    },
     {
       "name": "4.1.0",
       "code": 97,
@@ -89,6 +95,6 @@
       "notes": "更名为 Coco Key\n邀请码激活\n自动检查并安装更新"
     }
   ],
-  "seq": 1796900240,
-  "rev": 9
+  "seq": 1796914548,
+  "rev": 10
 }
