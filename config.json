@@ -1,12 +1,12 @@
 {
   "v": 1,
   "android": {
-    "latest": 89,
-    "name": "4.0.5",
-    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.0.5/CocoKey-4.0.5.apk",
-    "sha256": "5fc12cc291e005dbbaa4ec90b652ef11ce1160e870a22ef7677b750aef248d80",
+    "latest": 90,
+    "name": "4.0.6",
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.0.6/CocoKey-4.0.6.apk",
+    "sha256": "94697db6ecba3c7380ff3dfc8a2c9bcec0d5ca9634a2e249038ba5d4b96fc69c",
     "minVersion": 0,
-    "notes": "邀请码改成一格一格输入，输满自动激活\n新手引导里颜色的选中圈不再变形"
+    "notes": "去掉重复的「导出日志」，只留在设置里"
   },
   "ios": {},
   "killCloud": false,
@@ -15,6 +15,12 @@
     "9e23200a736e427797c22ef46511296fd8416f4a47222b9aa90bc6ec569e2f4a"
   ],
   "changelog": [
+    {
+      "name": "4.0.6",
+      "code": 90,
+      "date": "2026-12-10",
+      "notes": "去掉重复的「导出日志」，只留在设置里"
+    },
     {
       "name": "4.0.5",
       "code": 89,
@@ -52,5 +58,5 @@
       "notes": "更名为 Coco Key\n邀请码激活\n自动检查并安装更新"
     }
   ],
-  "seq": 1796891321
+  "seq": 1796891410
 }
