@@ -1,12 +1,12 @@
 {
   "v": 1,
   "android": {
-    "latest": 90,
-    "name": "4.0.6",
-    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.0.6/CocoKey-4.0.6.apk",
-    "sha256": "94697db6ecba3c7380ff3dfc8a2c9bcec0d5ca9634a2e249038ba5d4b96fc69c",
+    "latest": 91,
+    "name": "4.0.7",
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.0.7/CocoKey-4.0.7.apk",
+    "sha256": "261de6996f0360a3adb4f85147e2e813c5d6208326e63587647baccacc055ea0",
     "minVersion": 0,
-    "notes": "去掉重复的「导出日志」，只留在设置里"
+    "notes": "修复部分网络下收不到新版本通知"
   },
   "ios": {},
   "killCloud": false,
@@ -15,6 +15,12 @@
     "9e23200a736e427797c22ef46511296fd8416f4a47222b9aa90bc6ec569e2f4a"
   ],
   "changelog": [
+    {
+      "name": "4.0.7",
+      "code": 91,
+      "date": "2026-12-10",
+      "notes": "修复部分网络下收不到新版本通知"
+    },
     {
       "name": "4.0.6",
       "code": 90,
@@ -58,5 +64,5 @@
       "notes": "更名为 Coco Key\n邀请码激活\n自动检查并安装更新"
     }
   ],
-  "seq": 1796891410
+  "seq": 1796892232
 }
