@@ -1,12 +1,12 @@
 {
   "v": 1,
   "android": {
-    "latest": 93,
-    "name": "4.0.9",
-    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.0.9/CocoKey-4.0.9.apk",
-    "sha256": "ae82b977e813e6a46f5bca1062a7a3e157835ff466022ae6edfe3144f1712e57",
+    "latest": 94,
+    "name": "4.0.10",
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.0.10/CocoKey-4.0.10.apk",
+    "sha256": "cf3ed5854f8d3ed4087574baf6ddcc836b11d21fac1c209b18cb48c41ed3216a",
     "minVersion": 0,
-    "notes": "打开 App 时自动检查更新，有新版本会弹窗显示更新内容，可选「更新」或「这次先不」\n点「更新」后下载完直接安装"
+    "notes": "每次打开 App 都会检查更新，有新版本就提示"
   },
   "ios": {},
   "killCloud": false,
@@ -15,6 +15,12 @@
     "9e23200a736e427797c22ef46511296fd8416f4a47222b9aa90bc6ec569e2f4a"
   ],
   "changelog": [
+    {
+      "name": "4.0.10",
+      "code": 94,
+      "date": "2026-12-10",
+      "notes": "每次打开 App 都会检查更新，有新版本就提示"
+    },
     {
       "name": "4.0.9",
       "code": 93,
@@ -76,5 +82,5 @@
       "notes": "更名为 Coco Key\n邀请码激活\n自动检查并安装更新"
     }
   ],
-  "seq": 1796894766
+  "seq": 1796895018
 }
