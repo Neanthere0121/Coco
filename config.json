@@ -82,6 +82,7 @@
       "notes": "更名为 Coco Key\n邀请码激活\n自动检查并安装更新"
     }
   ],
-  "seq": 1796895883,
-  "rev": 3
+  "seq": 1796899618,
+  "rev": 4,
+  "revokedLicenses": []
 }
