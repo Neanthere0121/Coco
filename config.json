@@ -1,12 +1,12 @@
 {
   "v": 1,
   "android": {
-    "latest": 86,
-    "name": "4.0.2",
-    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.0.2/CocoKey-4.0.2.apk",
-    "sha256": "4336ce4a8e386463ee0c45bfd495b9935398d6070ed436e445d10c54a42ada7d",
+    "latest": 87,
+    "name": "4.0.3",
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.0.3/CocoKey-4.0.3.apk",
+    "sha256": "c91c638182817b4a5991ec0245ba5e959123476d913fe9a2c5f1548c4e32f29a",
     "minVersion": 0,
-    "notes": "新增：充电时首页车模底部有淡绿色呼吸光\n新增：车况页显示充电状态（充电中 / 已插枪 / 未插枪）\n新增：车况页显示哪扇车窗开着、开了多少\n新增：设置里的「更新日志」，升级后自动显示新内容\n改进：连接中途断开时立即重连，靠近车时连得更快"
+    "notes": "改进：新版本和设置变更推送得更及时"
   },
   "ios": {},
   "killCloud": false,
@@ -15,6 +15,12 @@
     "9e23200a736e427797c22ef46511296fd8416f4a47222b9aa90bc6ec569e2f4a"
   ],
   "changelog": [
+    {
+      "name": "4.0.3",
+      "code": 87,
+      "date": "2026-12-10",
+      "notes": "改进：新版本和设置变更推送得更及时"
+    },
     {
       "name": "4.0.2",
       "code": 86,
@@ -33,5 +39,6 @@
       "date": "2026-12-10",
       "notes": "更名为 Coco Key\n邀请码激活\n自动检查并安装更新"
     }
-  ]
+  ],
+  "seq": 1796889320
 }
