@@ -1,12 +1,12 @@
 {
   "v": 1,
   "android": {
-    "latest": 84,
-    "name": "4.0",
-    "url": "https://cdn.jsdelivr.net/gh/Neanthere0121/Coco@v4.0/CocoKey-4.0.apk",
-    "sha256": "97f199d8c4d3c3e44b1c9310d24cfdf36c530cd18544ab9460fc60a33e4d8f2b",
+    "latest": 85,
+    "name": "4.0.1",
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.0.1/CocoKey.apk",
+    "sha256": "3581ea51a748c9171778ee6918e3c3f2640e4859b1e77e55e0dd43fe12179829",
     "minVersion": 0,
-    "notes": "Coco Key 4.0"
+    "notes": "修复部分网络无法激活"
   },
   "ios": {},
   "killCloud": false,
