@@ -162,6 +162,8 @@
     }
     .button:hover { background: var(--accent-hover); }
     .button:active { transform: translateY(1px); }
+    .dl-progress { width: 100%; height: 6px; margin: 0.25rem 0 0.75rem; accent-color: var(--accent); }
+    .dl-alt { font-size: 0.85rem; color: var(--muted); }
     .button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .button[hidden] { display: none; }
     .button-secondary {
@@ -272,6 +274,8 @@
         </div>
         <p id="download-status" class="version-status" role="status">正在读取最新版本…</p>
         <a id="download-link" class="button" hidden>下载最新 APK</a>
+        <progress id="dl-progress" class="dl-progress" max="1" value="0" hidden></progress>
+        <p id="dl-alt" class="dl-alt" hidden>下载卡住？<a id="dl-direct">用浏览器直接下载</a></p>
         <details id="apk-details" hidden>
           <summary>查看 APK SHA-256 校验值</summary>
           <p><code id="apk-sha"></code></p>
@@ -315,7 +319,83 @@
     const configUrls = [
       'https://raw.githubusercontent.com/Neanthere0121/Coco/main/config.json',
       'https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@main/config.json',
+      'https://gcore.jsdelivr.net/gh/Neanthere0121/Coco@main/config.json',
     ];
+    // jsDelivr hosts; the same file is on each. fastly alone is slow on mainland networks (10 MB in 10 min, 12-11).
+    const JSD = ['fastly.jsdelivr.net', 'gcore.jsdelivr.net', 'testingcf.jsdelivr.net', 'cdn.jsdelivr.net', 'quantil.jsdelivr.net'];
+    function mirrorsOf(url) {
+      const u = new URL(url);
+      if (!u.hostname.endsWith('.jsdelivr.net')) return [url];
+      const out = JSD.map(h => 'https://' + h + u.pathname);
+      const m = u.pathname.match(/^\/gh\/([^/]+)\/([^/@]+)@([^/]+)\/(.+)$/);
+      if (m) out.push('https://raw.githubusercontent.com/' + m[1] + '/' + m[2] + '/' + m[3] + '/' + m[4]);
+      return out;
+    }
+    // @main can be hours stale on jsDelivr; every publish also tags r<rev>, and new tags are served at once.
+    async function newerByTag(rel) {
+      let best = rel;
+      for (let r = rel.revision + 1; r < rel.revision + 20; r++) {
+        try {
+          const next = await readRelease('https://gcore.jsdelivr.net/gh/Neanthere0121/Coco@r' + r + '/config.json');
+          best = next;
+        } catch { break; }
+      }
+      return best;
+    }
+    async function timedFetch(url, opts, ms) {
+      const c = new AbortController();
+      const t = setTimeout(() => c.abort(), ms);
+      try { return await fetch(url, Object.assign({ signal: c.signal, cache: 'no-store' }, opts)); } finally { clearTimeout(t); }
+    }
+    // First 64 KB from every host at once -> {url, ms, total}; hosts that do not answer a range are dropped.
+    async function probeHosts(urls) {
+      const res = await Promise.allSettled(urls.map(async url => {
+        const t = performance.now();
+        const r = await timedFetch(url, { headers: { Range: 'bytes=0-65535' } }, 8000);
+        if (r.status !== 206) throw new Error('no range');
+        const cr = r.headers.get('Content-Range') || '';
+        const total = Number(cr.split('/')[1]);
+        await r.arrayBuffer();
+        if (!Number.isSafeInteger(total) || total <= 0) throw new Error('no size');
+        return { url, ms: performance.now() - t, total };
+      }));
+      return res.filter(x => x.status === 'fulfilled').map(x => x.value).sort((a, b) => a.ms - b.ms);
+    }
+    // The three fastest hosts share the file in 512 KB pieces over six connections; a failed piece goes to another host.
+    async function fastDownload(rel, onProgress) {
+      const ok = await probeHosts(mirrorsOf(rel.url));
+      if (!ok.length) throw new Error('no host');
+      const total = ok[0].total;
+      const hosts = ok.filter(h => h.total === total).slice(0, 3).map(h => h.url);
+      const CHUNK = 512 * 1024, n = Math.ceil(total / CHUNK);
+      const buf = new Uint8Array(total), queue = [...Array(n).keys()];
+      let done = 0, fails = 0, got = 0;
+      async function worker(w) {
+        let h = w % hosts.length;
+        while (queue.length) {
+          const i = queue.shift();
+          const from = i * CHUNK, to = Math.min(total, from + CHUNK) - 1;
+          try {
+            const r = await timedFetch(hosts[h], { headers: { Range: 'bytes=' + from + '-' + to } }, 25000);
+            if (r.status !== 206) throw new Error('status ' + r.status);
+            const part = new Uint8Array(await r.arrayBuffer());
+            if (part.length !== to - from + 1) throw new Error('short');
+            buf.set(part, from);
+            done++; got += part.length; onProgress(got / total, got);
+          } catch {
+            queue.push(i);
+            if (++fails > n * 3) throw new Error('too many failures');
+            h = (h + 1) % hosts.length;
+          }
+        }
+      }
+      await Promise.all([...Array(Math.min(6, n)).keys()].map(worker));
+      if (done < n) throw new Error('incomplete');
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', buf));
+      const hex = [...digest].map(b => b.toString(16).padStart(2, '0')).join('');
+      if (hex !== rel.apk.sha256.toLowerCase()) throw new Error('sha256 mismatch');
+      return { blob: new Blob([buf], { type: 'application/vnd.android.package-archive' }), fastest: hosts[0] };
+    }
     async function readRelease(configUrl) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 5000);
@@ -348,11 +428,46 @@
         document.getElementById('download-fallback').hidden = false;
         return;
       }
-      status.textContent = '当前最新版本：' + latest.apk.name;
+      const rel = await newerByTag(latest);
+      status.textContent = '当前最新版本：' + rel.apk.name;
       const link = document.getElementById('download-link');
-      link.href = latest.url;
+      const direct = document.getElementById('dl-direct');
+      const bar = document.getElementById('dl-progress');
+      const fileName = 'CocoKey-' + rel.apk.name + '.apk';
+      link.href = rel.url;
+      direct.href = rel.url;
       link.hidden = false;
-      document.getElementById('apk-sha').textContent = latest.apk.sha256;
+      let busy = false;
+      link.addEventListener('click', async e => {
+        if (!window.fetch || !window.crypto || !crypto.subtle) return;   // old browser: plain link
+        e.preventDefault();
+        if (busy) return;
+        busy = true;
+        const t0 = performance.now();
+        status.textContent = '正在选择最快的下载线路…';
+        bar.hidden = false; bar.value = 0;
+        document.getElementById('dl-alt').hidden = false;
+        try {
+          const { blob, fastest } = await fastDownload(rel, (p, bytes) => {
+            bar.value = p;
+            const s = (performance.now() - t0) / 1000;
+            status.textContent = '正在下载 ' + rel.apk.name + '：' + Math.round(p * 100) + '%，约 '
+              + Math.round(bytes / 1024 / Math.max(s, 0.1)) + ' KB/s';
+          });
+          direct.href = fastest;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = fileName;
+          document.body.appendChild(a); a.click(); a.remove();
+          status.textContent = '下载完成，已校验无误（' + Math.round((performance.now() - t0) / 1000) + ' 秒）。如果没有弹出保存，点下面的直接下载。';
+        } catch (err) {
+          status.textContent = '加速下载没成功，改用浏览器直接下载…';
+          location.href = rel.url;
+        } finally {
+          busy = false;
+        }
+      });
+      document.getElementById('apk-sha').textContent = rel.apk.sha256;
       document.getElementById('apk-details').hidden = false;
     }
     function showWeChatGate() {
