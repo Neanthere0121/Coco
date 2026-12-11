@@ -1,1 +1,383 @@
-<!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name="viewport" content="width=device-width, initial-scale=1">   <title>Coco Key 下载与反馈</title>   <style>     :root { color-scheme: light dark; font-family: system-ui, sans-serif; }     body { margin: 0; background: #f2f5f4; color: #182923; }     main { box-sizing: border-box; max-width: 40rem; margin: clamp(2rem, 10vh, 6rem) auto; padding: clamp(1.5rem, 6vw, 3rem); background: #fff; border: 1px solid #dae4df; border-radius: 1.25rem; }     h1 { margin: 0; font-size: clamp(1.75rem, 6vw, 2.5rem); }     h2 { margin: 0; font-size: 1.25rem; }     p { line-height: 1.7; }     section { margin-top: 1.5rem; }     section + section { border-top: 1px solid #dae4df; padding-top: 1.5rem; }     a { color: inherit; }     .button { display: inline-block; padding: .75rem 1.2rem; border-radius: .65rem; background: #185b48; color: #fff; text-decoration: none; font-weight: 650; }     .button:hover { background: #104434; }     .button:focus-visible { outline: .2rem solid #377f67; outline-offset: .2rem; }     .button[hidden] { display: none; }     button.button { border: 0; cursor: pointer; font: inherit; font-weight: 650; }     #wechat-link { box-sizing: border-box; display: block; width: 100%; margin-block: .5rem 1rem; padding: .7rem; border: 1px solid #80998f; border-radius: .5rem; font: inherit; }     details { margin-top: 1rem; font-size: .875rem; }     code { overflow-wrap: anywhere; }     @media (max-width: 44rem) { main { margin-inline: 1rem; } }     @media (prefers-color-scheme: dark) { body { background: #101b17; color: #eff7f3; } main { background: #172923; border-color: #365448; } section + section { border-color: #365448; } }   </style> </head> <body>   <main id="wechat-gate" hidden>     <h1 id="wechat-title" tabindex="-1">请在浏览器中打开</h1>     <p>点微信右上角的「···」，选择「在浏览器中打开」，再下载 APK、申请授权码或提交反馈。</p>     <p>如果菜单里没有该选项，可以复制链接，再粘贴到手机浏览器。</p>     <label for="wechat-link">当前页面链接</label>     <input id="wechat-link" type="url" readonly>     <button id="copy-wechat-link" type="button" class="button">复制链接</button>     <p id="copy-status" role="status"></p>   </main>   <main id="page-content">     <h1>Coco Key</h1>     <section aria-labelledby="download-heading">       <h2 id="download-heading">Android 下载</h2>       <p id="download-status" role="status">正在读取最新版本…</p>       <a id="download-link" class="button" hidden>下载 APK</a>       <details id="apk-details" hidden>         <summary>APK SHA-256</summary>         <p><code id="apk-sha"></code></p>       </details>       <p id="download-fallback" hidden><a href="https://github.com/Neanthere0121/Coco">前往 GitHub 查看安装包</a></p>       <noscript><p><a href="https://github.com/Neanthere0121/Coco">前往 GitHub 查看安装包</a></p></noscript>     </section>     <section aria-labelledby="license-heading">       <h2 id="license-heading">申请授权</h2>       <p>在 App 登录领克账号后，从授权页复制机器码。申请时任选微信号、QQ 或邮箱接收授权码。</p>       <a href="https://tally.so/r/rDlyAX" class="button">申请授权码</a>     </section>     <section aria-labelledby="feedback-heading">       <h2 id="feedback-heading">问题反馈</h2>       <p>填写手机型号、Coco Key 版本和问题描述。也可以附上日志 ZIP 和截图。</p>       <a href="https://tally.so/r/Z9N4LV" class="button">提交反馈</a>     </section>   </main>   <script>     const configUrls = [       'https://raw.githubusercontent.com/Neanthere0121/Coco/main/config.json',       'https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@main/config.json',     ];     async function readRelease(configUrl) {       const controller = new AbortController();       const timer = setTimeout(() => controller.abort(), 5000);       try {         const response = await fetch(configUrl, { cache: 'no-store', signal: controller.signal });         if (!response.ok) throw new Error('Config unavailable');         const config = await response.json();         const apk = config.android;         const download = new URL(apk.url);         const trustedHost = ['github.com', 'raw.githubusercontent.com'].includes(download.hostname)           || download.hostname.endsWith('.jsdelivr.net');         if (!trustedHost || download.protocol !== 'https:' || !download.pathname.endsWith('.apk')           || !Number.isSafeInteger(apk.latest) || typeof apk.name !== 'string' || !apk.name.trim()           || typeof apk.sha256 !== 'string' || !/^[a-f0-9]{64}$/i.test(apk.sha256)) {           throw new Error('Invalid APK metadata');         }         return { apk, url: download.href, revision: Number(config.rev) || 0, sequence: Number(config.seq) || 0 };       } finally {         clearTimeout(timer);       }     }     async function showLatestRelease() {       const responses = await Promise.allSettled(configUrls.map(readRelease));       const releases = responses.filter(result => result.status === 'fulfilled').map(result => result.value);       releases.sort((a, b) => b.revision - a.revision || b.sequence - a.sequence || b.apk.latest - a.apk.latest);       const status = document.getElementById('download-status');       const latest = releases[0];       if (!latest) {         status.textContent = '暂时无法读取最新版本。';         document.getElementById('download-fallback').hidden = false;         return;       }       status.textContent = '当前版本 ' + latest.apk.name;       const link = document.getElementById('download-link');       link.href = latest.url;       link.hidden = false;       document.getElementById('apk-sha').textContent = latest.apk.sha256;       document.getElementById('apk-details').hidden = false;     }     function showWeChatGate() {       document.getElementById('page-content').hidden = true;       document.getElementById('wechat-gate').hidden = false;       const address = document.getElementById('wechat-link');       const status = document.getElementById('copy-status');       address.value = location.origin + location.pathname;       document.getElementById('copy-wechat-link').addEventListener('click', async () => {         try {           await navigator.clipboard.writeText(address.value);           status.textContent = '链接已复制。请在浏览器中打开。';         } catch {           address.focus();           address.select();           status.textContent = '请长按选中的链接，选择「复制」。';         }       });       document.getElementById('wechat-title').focus();     }     if (/MicroMessenger/i.test(navigator.userAgent)) {       showWeChatGate();     } else {       showLatestRelease();     }   </script> </body> </html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coco Key · 下载与授权</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f3f6f5;
+      --bg-glow: radial-gradient(52rem 28rem at 50% -6rem, rgba(20, 108, 83, 0.14), transparent 70%);
+      --surface: #ffffff;
+      --surface-soft: #f7faf9;
+      --border: #dde6e2;
+      --border-strong: #c5d4ce;
+      --text: #12211c;
+      --muted: #526860;
+      --accent: #146c53;
+      --accent-hover: #0e5340;
+      --accent-soft: rgba(20, 108, 83, 0.1);
+      --accent-text: #0f5743;
+      --shadow: 0 18px 42px -24px rgba(15, 36, 29, 0.22), 0 2px 8px -2px rgba(15, 36, 29, 0.06);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1310;
+        --bg-glow: radial-gradient(52rem 28rem at 50% -6rem, rgba(32, 178, 134, 0.18), transparent 70%);
+        --surface: #121e1a;
+        --surface-soft: #172722;
+        --border: #223830;
+        --border-strong: #2e4c41;
+        --text: #eef6f2;
+        --muted: #9ab3a9;
+        --accent: #1f9d76;
+        --accent-hover: #27b387;
+        --accent-soft: rgba(31, 157, 118, 0.16);
+        --accent-text: #72e0bc;
+        --shadow: 0 22px 48px -24px rgba(0, 0, 0, 0.65), 0 2px 10px -2px rgba(0, 0, 0, 0.4);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--bg-glow), var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 42rem;
+      margin: clamp(1.5rem, 6vh, 4rem) auto;
+      padding: 0 1rem 2rem;
+    }
+    .hero {
+      padding: 0 .25rem 1.5rem;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+    }
+    .brand-mark {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: .85rem;
+      background: linear-gradient(145deg, var(--accent), #0b3f30);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 22px -10px rgba(20, 108, 83, 0.65);
+      flex: 0 0 auto;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.65rem, 5vw, 2.1rem);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    .subtitle {
+      margin: .3rem 0 0;
+      color: var(--muted);
+      font-size: .95rem;
+      line-height: 1.5;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-top: 1rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .28rem .7rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .01em;
+    }
+    .stack {
+      display: grid;
+      gap: 1rem;
+    }
+    section, .gate-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.15rem;
+      padding: clamp(1.25rem, 4vw, 1.65rem);
+      box-shadow: var(--shadow);
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      margin-bottom: .65rem;
+    }
+    .icon-badge {
+      width: 2rem;
+      height: 2rem;
+      border-radius: .6rem;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.12rem;
+      letter-spacing: -0.01em;
+    }
+    p {
+      margin: .45rem 0 0;
+      color: var(--muted);
+      line-height: 1.68;
+      font-size: .95rem;
+    }
+    .version-status {
+      color: var(--text);
+      font-weight: 600;
+      font-size: .95rem;
+    }
+    a { color: var(--accent-text); text-underline-offset: .2em; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .45rem;
+      margin-top: 1.05rem;
+      padding: .72rem 1.25rem;
+      border-radius: .7rem;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .95rem;
+      transition: background-color .16s ease, transform .12s ease;
+    }
+    .button:hover { background: var(--accent-hover); }
+    .button:active { transform: translateY(1px); }
+    .button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .button[hidden] { display: none; }
+    .button-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    .button-secondary:hover { background: var(--accent-soft); border-color: var(--accent); }
+    button.button { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+    #wechat-link {
+      display: block;
+      width: 100%;
+      margin: .5rem 0 .25rem;
+      padding: .72rem .85rem;
+      border: 1px solid var(--border-strong);
+      border-radius: .65rem;
+      background: var(--surface-soft);
+      color: var(--text);
+      font: .88rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    details {
+      margin-top: 1rem;
+      padding-top: .85rem;
+      border-top: 1px solid var(--border);
+      font-size: .85rem;
+      color: var(--muted);
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--muted);
+      user-select: none;
+    }
+    code {
+      display: block;
+      margin-top: .5rem;
+      padding: .65rem .75rem;
+      border-radius: .55rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .8rem;
+      overflow-wrap: anywhere;
+    }
+    footer {
+      margin-top: 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+  </style>
+</head>
+<body>
+  <main id="wechat-gate" hidden>
+    <div class="gate-card">
+      <h1 id="wechat-title" tabindex="-1">请在浏览器中打开</h1>
+      <p>点微信右上角的「···」，选择「在浏览器中打开」，再下载 APK、申请授权码或提交反馈。</p>
+      <p>如果菜单里没有该选项，可以复制链接，再粘贴到手机浏览器。</p>
+      <label for="wechat-link">当前页面链接</label>
+      <input id="wechat-link" type="url" readonly>
+      <button id="copy-wechat-link" type="button" class="button">复制链接</button>
+      <p id="copy-status" role="status"></p>
+    </div>
+  </main>
+
+  <main id="page-content">
+    <header class="hero">
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8" cy="12" r="4"/>
+            <path d="M12 12h9"/>
+            <path d="M18 12v3"/>
+            <path d="M21 12v2"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Coco Key</h1>
+          <p class="subtitle">领克 06 Android 蓝牙钥匙与远程控车工具</p>
+        </div>
+      </div>
+      <div class="pill-row">
+        <span class="pill">Android 12+</span>
+        <span class="pill">免费车友分发</span>
+        <span class="pill">设备绑定授权</span>
+      </div>
+    </header>
+
+    <div class="stack">
+      <section aria-labelledby="download-heading">
+        <div class="section-head">
+          <span class="icon-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12"/>
+              <path d="m7 10 5 5 5-5"/>
+              <path d="M5 21h14"/>
+            </svg>
+          </span>
+          <h2 id="download-heading">Android 下载</h2>
+        </div>
+        <p id="download-status" class="version-status" role="status">正在读取最新版本…</p>
+        <a id="download-link" class="button" hidden>下载最新 APK</a>
+        <details id="apk-details" hidden>
+          <summary>查看 APK SHA-256 校验值</summary>
+          <p><code id="apk-sha"></code></p>
+        </details>
+        <p id="download-fallback" hidden><a href="https://github.com/Neanthere0121/Coco">前往 GitHub 查看安装包</a></p>
+        <noscript><p><a href="https://github.com/Neanthere0121/Coco">前往 GitHub 查看安装包</a></p></noscript>
+      </section>
+
+      <section aria-labelledby="license-heading">
+        <div class="section-head">
+          <span class="icon-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </span>
+          <h2 id="license-heading">申请授权</h2>
+        </div>
+        <p>在 App 登录领克账号后，从授权页复制机器码。提交后保存私人领取链接，可随时回来查看进度并领取授权码。</p>
+        <a href="https://coco-key.pages.dev/license" class="button">申请或领取授权码</a>
+      </section>
+
+      <section aria-labelledby="feedback-heading">
+        <div class="section-head">
+          <span class="icon-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </span>
+          <h2 id="feedback-heading">问题反馈</h2>
+        </div>
+        <p>填写手机型号、Coco Key 版本和问题描述，也可以附上 App 导出的日志 ZIP 和截图。</p>
+        <a href="https://tally.so/r/Z9N4LV" class="button button-secondary">提交问题反馈</a>
+      </section>
+    </div>
+
+    <footer>离线 ECDSA 签名验证 · 私钥仅保存在本地签发端</footer>
+  </main>
+
+  <script>
+    const configUrls = [
+      'https://raw.githubusercontent.com/Neanthere0121/Coco/main/config.json',
+      'https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@main/config.json',
+    ];
+    async function readRelease(configUrl) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5000);
+      try {
+        const response = await fetch(configUrl, { cache: 'no-store', signal: controller.signal });
+        if (!response.ok) throw new Error('Config unavailable');
+        const config = await response.json();
+        const apk = config.android;
+        const download = new URL(apk.url);
+        const trustedHost = ['github.com', 'raw.githubusercontent.com'].includes(download.hostname)
+          || download.hostname.endsWith('.jsdelivr.net');
+        if (!trustedHost || download.protocol !== 'https:' || !download.pathname.endsWith('.apk')
+          || !Number.isSafeInteger(apk.latest) || typeof apk.name !== 'string' || !apk.name.trim()
+          || typeof apk.sha256 !== 'string' || !/^[a-f0-9]{64}$/i.test(apk.sha256)) {
+          throw new Error('Invalid APK metadata');
+        }
+        return { apk, url: download.href, revision: Number(config.rev) || 0, sequence: Number(config.seq) || 0 };
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    async function showLatestRelease() {
+      const responses = await Promise.allSettled(configUrls.map(readRelease));
+      const releases = responses.filter(result => result.status === 'fulfilled').map(result => result.value);
+      releases.sort((a, b) => b.revision - a.revision || b.sequence - a.sequence || b.apk.latest - a.apk.latest);
+      const status = document.getElementById('download-status');
+      const latest = releases[0];
+      if (!latest) {
+        status.textContent = '暂时无法读取最新版本。';
+        document.getElementById('download-fallback').hidden = false;
+        return;
+      }
+      status.textContent = '当前最新版本：' + latest.apk.name;
+      const link = document.getElementById('download-link');
+      link.href = latest.url;
+      link.hidden = false;
+      document.getElementById('apk-sha').textContent = latest.apk.sha256;
+      document.getElementById('apk-details').hidden = false;
+    }
+    function showWeChatGate() {
+      document.getElementById('page-content').hidden = true;
+      document.getElementById('wechat-gate').hidden = false;
+      const address = document.getElementById('wechat-link');
+      const status = document.getElementById('copy-status');
+      address.value = location.origin + location.pathname;
+      document.getElementById('copy-wechat-link').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(address.value);
+          status.textContent = '链接已复制。请在浏览器中打开。';
+        } catch {
+          address.focus();
+          address.select();
+          status.textContent = '请长按选中的链接，选择「复制」。';
+        }
+      });
+      document.getElementById('wechat-title').focus();
+    }
+    if (/MicroMessenger/i.test(navigator.userAgent)) {
+      showWeChatGate();
+    } else {
+      showLatestRelease();
+    }
+  </script>
+</body>
+</html>
