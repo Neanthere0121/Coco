@@ -250,11 +250,12 @@
         </div>
         <div>
           <h1>Coco Key</h1>
-          <p class="subtitle">领克 06 Android 蓝牙钥匙与远程控车工具</p>
+          <p class="subtitle">领克 06 蓝牙钥匙与远程控车工具</p>
         </div>
       </div>
       <div class="pill-row">
         <span class="pill">Android 12+</span>
+        <span class="pill">iOS 尝鲜</span>
         <span class="pill">免费车友分发</span>
         <span class="pill">设备绑定授权</span>
       </div>
@@ -282,6 +283,35 @@
         </details>
         <p id="download-fallback" hidden><a href="https://github.com/Neanthere0121/Coco">前往 GitHub 查看安装包</a></p>
         <noscript><p><a href="https://github.com/Neanthere0121/Coco">前往 GitHub 查看安装包</a></p></noscript>
+      </section>
+
+      <section aria-labelledby="ios-heading">
+        <div class="section-head">
+          <span class="icon-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="7" y="2" width="10" height="20" rx="2"/>
+              <path d="M11 18h2"/>
+            </svg>
+          </span>
+          <h2 id="ios-heading">iOS 尝鲜版</h2>
+        </div>
+        <p>0.1.0，iOS 17+。包含蓝牙钥匙、导入钥匙、领克云端和应用内反馈，界面还很简陋。<strong>还没在真车上验证过</strong>，锁屏后能否自动连车待测，遇到问题请在 App 里「设置 → 反馈问题」提交。</p>
+        <a class="button button-secondary" href="https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@ios-v0.1.0/CocoKey-ios-0.1.0.ipa" download>下载 IPA（未签名）</a>
+        <p class="dl-alt">下载慢？<a href="https://gcore.jsdelivr.net/gh/Neanthere0121/Coco@ios-v0.1.0/CocoKey-ios-0.1.0.ipa" download>备用线路</a></p>
+        <details>
+          <summary>怎么装到 iPhone 上</summary>
+          <ol>
+            <li>IPA 没有签名，不能直接点开安装，需要电脑上的侧载工具用你自己的 Apple ID 签名，例如 Impactor 或 Sideloadly。Windows 上需要先装 iTunes。</li>
+            <li>用数据线连上 iPhone，解锁并点「信任此电脑」。Windows 商店版 iTunes 的设备服务要先打开「Apple Devices」才会启动。</li>
+            <li>把 IPA 拖进侧载工具，登录 Apple ID 后安装。账号密码只在工具里输入，只发给 Apple。</li>
+            <li>iPhone 上：设置 → 通用 → VPN 与设备管理，信任你的 Apple ID；设置 → 隐私与安全性 → 开发者模式，打开后重启。</li>
+            <li>免费 Apple ID 签的 App 7 天后失效，到期用侧载工具重装即可，数据不会丢。</li>
+          </ol>
+        </details>
+        <details>
+          <summary>查看 IPA SHA-256 校验值</summary>
+          <p><code>d12cf5479c8dfb2fee1c8361a98da386a275cc5fe34c4b6240f80a3b505f2d7b</code></p>
+        </details>
       </section>
 
       <section aria-labelledby="license-heading">

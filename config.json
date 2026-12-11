@@ -8,7 +8,15 @@
     "minVersion": 0,
     "notes": "新增「设置 → 反馈问题」：写几句话就能把问题和日志直接发给开发者，会给你一个反馈编号\n详细日志改为默认开启，出问题后直接反馈即可，不用先手动打开\n修正车内/车外温度显示（之前会显示 -40°C 或明显不对的负数）\n车窗没关好时首页显示「车窗未关」，不再写「车窗全开」"
   },
-  "ios": {},
+  "ios": {
+    "name": "0.1.0",
+    "build": 1,
+    "channel": "preview",
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@ios-v0.1.0/CocoKey-ios-0.1.0.ipa",
+    "sha256": "d12cf5479c8dfb2fee1c8361a98da386a275cc5fe34c4b6240f80a3b505f2d7b",
+    "minOS": "17.0",
+    "notes": "iOS 尝鲜版：蓝牙钥匙（解锁/锁车/尾门/寻车/车窗、无感进入、预打火保活、车况）、导入钥匙、领克云端（登录、取钥匙、车况、远程控车）、应用内反馈\n未签名 IPA，需要用 Impactor / Sideloadly 等工具自行签名安装；免费 Apple ID 签名 7 天有效\n还没在真车上验证过，后台自动连车能否工作待测"
+  },
   "killCloud": false,
   "message": "",
   "codes": [
@@ -143,6 +151,6 @@
       "notes": "更名为 Coco Key\n邀请码激活\n自动检查并安装更新"
     }
   ],
-  "seq": 1796971778,
-  "rev": 19
+  "seq": 1796972704,
+  "rev": 20
 }
