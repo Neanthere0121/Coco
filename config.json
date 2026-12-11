@@ -1,12 +1,12 @@
 {
   "v": 1,
   "android": {
-    "latest": 103,
-    "name": "4.2.4",
-    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.2.4/CocoKey-4.2.4.apk",
-    "sha256": "8a0db9442554893b9b168216f2f3283a308a725a5ed64295c11d0618ad188228",
+    "latest": 104,
+    "name": "4.2.5",
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.2.5/CocoKey-4.2.5.apk",
+    "sha256": "b32d23b6d5481281227a6ed438c72979ae742b5b61c08514a616217232dfe55f",
     "minVersion": 0,
-    "notes": "车门没关时车模不再泛红：红色太丑了！只留红点和指示线"
+    "notes": "修复：首页更新提示盖住连接状态和设置按钮，现在它在车名下面单独一行"
   },
   "ios": {},
   "killCloud": false,
@@ -16,6 +16,12 @@
   ],
   "revokedLicenses": [],
   "changelog": [
+    {
+      "name": "4.2.5",
+      "code": 104,
+      "date": "2026-12-11",
+      "notes": "修复：首页更新提示盖住连接状态和设置按钮，现在它在车名下面单独一行"
+    },
     {
       "name": "4.2.4",
       "code": 103,
@@ -119,6 +125,6 @@
       "notes": "更名为 Coco Key\n邀请码激活\n自动检查并安装更新"
     }
   ],
-  "seq": 1796961794,
-  "rev": 14
+  "seq": 1796962999,
+  "rev": 15
 }
