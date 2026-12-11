@@ -1,12 +1,12 @@
 {
   "v": 1,
   "android": {
-    "latest": 104,
-    "name": "4.2.5",
-    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.2.5/CocoKey-4.2.5.apk",
-    "sha256": "b32d23b6d5481281227a6ed438c72979ae742b5b61c08514a616217232dfe55f",
+    "latest": 105,
+    "name": "4.2.6",
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.2.6/CocoKey-4.2.6.apk",
+    "sha256": "ad28d40e86a85961e50c52ddc60c9522a162fbe9b5e60a80302b5c568ff1305d",
     "minVersion": 0,
-    "notes": "修复：首页更新提示盖住连接状态和设置按钮，现在它在车名下面单独一行"
+    "notes": "App 内更新下载提速：多条线路同时测速，选最快的几条分块并行下载，断了只重下那一块"
   },
   "ios": {},
   "killCloud": false,
@@ -16,6 +16,12 @@
   ],
   "revokedLicenses": [],
   "changelog": [
+    {
+      "name": "4.2.6",
+      "code": 105,
+      "date": "2026-12-11",
+      "notes": "App 内更新下载提速：多条线路同时测速，选最快的几条分块并行下载，断了只重下那一块"
+    },
     {
       "name": "4.2.5",
       "code": 104,
@@ -125,6 +131,6 @@
       "notes": "更名为 Coco Key\n邀请码激活\n自动检查并安装更新"
     }
   ],
-  "seq": 1796962999,
-  "rev": 15
+  "seq": 1796965699,
+  "rev": 16
 }
