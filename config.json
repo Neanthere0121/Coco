@@ -1,12 +1,12 @@
 {
   "v": 1,
   "android": {
-    "latest": 102,
-    "name": "4.2.3",
-    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.2.3/CocoKey-4.2.3.apk",
-    "sha256": "760deff6093e482b2f9293e5c9d4424b90b59f08f0aa7ac66e03f90ca1203b05",
+    "latest": 103,
+    "name": "4.2.4",
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.2.4/CocoKey-4.2.4.apk",
+    "sha256": "8a0db9442554893b9b168216f2f3283a308a725a5ed64295c11d0618ad188228",
     "minVersion": 0,
-    "notes": "新增「长按执行」：设置 → 车辆里可让锁车、启动、尾门、寻车按住 0.5 秒才执行，防误触\n3D 车模标出没关的车门、车窗、尾门、机盖、天窗：开着的门泛红，并用指示线标出"
+    "notes": "车门没关时车模不再泛红：红色太丑了！只留红点和指示线"
   },
   "ios": {},
   "killCloud": false,
@@ -16,6 +16,12 @@
   ],
   "revokedLicenses": [],
   "changelog": [
+    {
+      "name": "4.2.4",
+      "code": 103,
+      "date": "2026-12-11",
+      "notes": "车门没关时车模不再泛红：红色太丑了！只留红点和指示线"
+    },
     {
       "name": "4.2.3",
       "code": 102,
@@ -113,6 +119,6 @@
       "notes": "更名为 Coco Key\n邀请码激活\n自动检查并安装更新"
     }
   ],
-  "seq": 1796960982,
-  "rev": 13
+  "seq": 1796961794,
+  "rev": 14
 }
