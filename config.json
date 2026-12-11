@@ -1,12 +1,12 @@
 {
   "v": 1,
   "android": {
-    "latest": 101,
-    "name": "4.2.2",
-    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.2.2/CocoKey-4.2.2.apk",
-    "sha256": "49950ea1c994a4d9a659c9119db19b775872e7fe1952b4c68668253fc6a914f7",
+    "latest": 102,
+    "name": "4.2.3",
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.2.3/CocoKey-4.2.3.apk",
+    "sha256": "760deff6093e482b2f9293e5c9d4424b90b59f08f0aa7ac66e03f90ca1203b05",
     "minVersion": 0,
-    "notes": "修复：没连车时导入钥匙并保存等情况下 App 闪退\n日志更完整：记录机型和系统、蓝牙状态、界面操作和选车，方便排查\n低油量 / 蓄电池电压低 / 电量低时，3D 车底呼吸红光"
+    "notes": "新增「长按执行」：设置 → 车辆里可让锁车、启动、尾门、寻车按住 0.5 秒才执行，防误触\n3D 车模标出没关的车门、车窗、尾门、机盖、天窗：开着的门泛红，并用指示线标出"
   },
   "ios": {},
   "killCloud": false,
@@ -16,6 +16,12 @@
   ],
   "revokedLicenses": [],
   "changelog": [
+    {
+      "name": "4.2.3",
+      "code": 102,
+      "date": "2026-12-11",
+      "notes": "新增「长按执行」：设置 → 车辆里可让锁车、启动、尾门、寻车按住 0.5 秒才执行，防误触\n3D 车模标出没关的车门、车窗、尾门、机盖、天窗：开着的门泛红，并用指示线标出"
+    },
     {
       "name": "4.2.2",
       "code": 101,
@@ -107,6 +113,6 @@
       "notes": "更名为 Coco Key\n邀请码激活\n自动检查并安装更新"
     }
   ],
-  "seq": 1796953152,
-  "rev": 12
+  "seq": 1796960982,
+  "rev": 13
 }
