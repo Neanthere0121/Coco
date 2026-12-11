@@ -1,12 +1,12 @@
 {
   "v": 1,
   "android": {
-    "latest": 111,
-    "name": "4.3.1",
-    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.3.1/CocoKey-4.3.1.apk",
-    "sha256": "3c16678fc596311c441229a48220cb8e5120fc4e3ea4f79ef30c5341c44bb38a",
+    "latest": 112,
+    "name": "4.3.2",
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.3.2/CocoKey-4.3.2.apk",
+    "sha256": "ef46ebc6ce36f0e3f3992010689749aed13cdb9bc94a0d8eccfd793bb8815d87",
     "minVersion": 0,
-    "notes": "修复部分手机启动闪退\n首页横幅通知可以点开查看详情\n云端请求与车况刷新优化"
+    "notes": "稳定性与兼容性优化"
   },
   "ios": {
     "name": "0.3.1",
@@ -37,6 +37,12 @@
   ],
   "revokedLicenses": [],
   "changelog": [
+    {
+      "name": "4.3.2",
+      "code": 112,
+      "date": "2026-12-12",
+      "notes": "稳定性与兼容性优化"
+    },
     {
       "name": "4.3.1",
       "code": 111,
@@ -182,6 +188,6 @@
       "notes": "更名为 Coco Key\n邀请码激活\n自动检查并安装更新"
     }
   ],
-  "seq": 1797010578,
-  "rev": 31
+  "seq": 1797013205,
+  "rev": 32
 }
