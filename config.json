@@ -9,13 +9,13 @@
     "notes": "车窗状态：车上不上报的车窗不再被误判为“开着”（修正部分车型车窗一直显示未关）\n远程关窗：较新的车型改用新的关窗指令，天窗开着时会一并关上\n官方未开放远程关窗的车型，远程开窗/通风前会先提醒可能关不上\n日志会记录车辆的车窗能力和每次远程控车实际发出的指令，方便排查"
   },
   "ios": {
-    "name": "0.2.0",
-    "build": 2,
+    "name": "0.2.1",
+    "build": 3,
     "channel": "preview",
-    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@ios-v0.2.0/CocoKey-ios-0.2.0.ipa",
-    "sha256": "ffee570b1f8fb6ec033d0f5d41a4b10ebd53badd5920a4c6ea87035e3b762354",
-    "minOS": "17.0",
-    "notes": "iOS 尝鲜版：蓝牙钥匙（解锁/锁车/尾门/寻车/车窗、无感进入、预打火保活、车况）、导入钥匙、领克云端（登录、取钥匙、车况、远程控车）、应用内反馈\n需要授权码：登录领克账号后复制机器码申请，iOS 和安卓的授权码不通用\n未签名 IPA，需要用 Impactor / Sideloadly 等工具自行签名安装；免费 Apple ID 签名 7 天有效\n还没在真车上验证过，后台自动连车能否工作待测"
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@ios-v0.2.1/CocoKey-ios-0.2.1.ipa",
+    "sha256": "8b0ccc3b9a376556650e1693f1dc4ffa41dab826deada8501f2c6e00ecde0a13",
+    "minOS": "15.0",
+    "notes": "支持 iOS 15 及以上；已装巨魔（TrollStore）的设备可以直接安装，永久有效，不用 Apple ID\n蓝牙钥匙（解锁/锁车/尾门/寻车/车窗、无感进入、预打火保活、车况）、导入钥匙、领克云端（登录、取钥匙、车况、远程控车）、应用内反馈\n需要授权码：登录领克账号后复制机器码申请，iOS 和安卓的授权码不通用\n还没在真车上验证过，巨魔安装也还没实测"
   },
   "killCloud": false,
   "message": "",
@@ -157,6 +157,6 @@
       "notes": "更名为 Coco Key\n邀请码激活\n自动检查并安装更新"
     }
   ],
-  "seq": 1796977701,
-  "rev": 23
+  "seq": 1796980097,
+  "rev": 24
 }
