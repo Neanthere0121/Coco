@@ -1,12 +1,12 @@
 {
   "v": 1,
   "android": {
-    "latest": 105,
-    "name": "4.2.6",
-    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.2.6/CocoKey-4.2.6.apk",
-    "sha256": "ad28d40e86a85961e50c52ddc60c9522a162fbe9b5e60a80302b5c568ff1305d",
+    "latest": 106,
+    "name": "4.2.7",
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.2.7/CocoKey-4.2.7.apk",
+    "sha256": "1d9b4153004fa31a0de94ac5ef3b86cc53ef2703065d611b5edfed84efbe0bff",
     "minVersion": 0,
-    "notes": "App 内更新下载提速：多条线路同时测速，选最快的几条分块并行下载，断了只重下那一块"
+    "notes": "导出日志可以选择保存位置：直接存到「下载/CocoKey」并告诉你路径，或自己选文件夹，也可以照旧分享"
   },
   "ios": {},
   "killCloud": false,
@@ -16,6 +16,12 @@
   ],
   "revokedLicenses": [],
   "changelog": [
+    {
+      "name": "4.2.7",
+      "code": 106,
+      "date": "2026-12-11",
+      "notes": "导出日志可以选择保存位置：直接存到「下载/CocoKey」并告诉你路径，或自己选文件夹，也可以照旧分享"
+    },
     {
       "name": "4.2.6",
       "code": 105,
@@ -131,6 +137,6 @@
       "notes": "更名为 Coco Key\n邀请码激活\n自动检查并安装更新"
     }
   ],
-  "seq": 1796965699,
-  "rev": 16
+  "seq": 1796967400,
+  "rev": 17
 }
