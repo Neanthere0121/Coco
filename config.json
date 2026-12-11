@@ -1,12 +1,12 @@
 {
   "v": 1,
   "android": {
-    "latest": 100,
-    "name": "4.2.1",
-    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.2.1/CocoKey-4.2.1.apk",
-    "sha256": "7aa78dbbb7858c606a36ad3ef9f67a4512dbc8e088bfa5fcb65fb3e14b700581",
+    "latest": 101,
+    "name": "4.2.2",
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.2.2/CocoKey-4.2.2.apk",
+    "sha256": "49950ea1c994a4d9a659c9119db19b775872e7fe1952b4c68668253fc6a914f7",
     "minVersion": 0,
-    "notes": "夜间模式下的 3D 车身改用暗棚柔光环境，车漆不再发灰发平"
+    "notes": "修复：没连车时导入钥匙并保存等情况下 App 闪退\n日志更完整：记录机型和系统、蓝牙状态、界面操作和选车，方便排查\n低油量 / 蓄电池电压低 / 电量低时，3D 车底呼吸红光"
   },
   "ios": {},
   "killCloud": false,
@@ -16,6 +16,12 @@
   ],
   "revokedLicenses": [],
   "changelog": [
+    {
+      "name": "4.2.2",
+      "code": 101,
+      "date": "2026-12-11",
+      "notes": "修复：没连车时导入钥匙并保存等情况下 App 闪退\n日志更完整：记录机型和系统、蓝牙状态、界面操作和选车，方便排查\n低油量 / 蓄电池电压低 / 电量低时，3D 车底呼吸红光"
+    },
     {
       "name": "4.2.1",
       "code": 100,
@@ -101,6 +107,6 @@
       "notes": "更名为 Coco Key\n邀请码激活\n自动检查并安装更新"
     }
   ],
-  "seq": 1796919809,
-  "rev": 11
+  "seq": 1796953152,
+  "rev": 12
 }
