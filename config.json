@@ -1,12 +1,12 @@
 {
   "v": 1,
   "android": {
-    "latest": 110,
-    "name": "4.3.0",
-    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.3.0/CocoKey-4.3.0.apk",
-    "sha256": "874d35449734d6de38dae5b9ad2b6159fcbcce86a8582cc752fdee70f9d78789",
+    "latest": 111,
+    "name": "4.3.1",
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.3.1/CocoKey-4.3.1.apk",
+    "sha256": "3c16678fc596311c441229a48220cb8e5120fc4e3ea4f79ef30c5341c44bb38a",
     "minVersion": 0,
-    "notes": "车窗状态按官方规则判断，不再显示开窗百分比；蓝牙扫描被系统拒绝时自动重试，连续失败会提醒关开蓝牙；手机仍在电池优化时首次提示去设置，减少后台被杀导致不解锁；日志记录更完整"
+    "notes": "修复部分手机启动闪退\n首页横幅通知可以点开查看详情\n云端请求与车况刷新优化"
   },
   "ios": {
     "name": "0.3.0",
@@ -19,11 +19,18 @@
   },
   "killCloud": false,
   "message": "",
+  "messageUrl": "",
   "codes": [
     "9e23200a736e427797c22ef46511296fd8416f4a47222b9aa90bc6ec569e2f4a"
   ],
   "revokedLicenses": [],
   "changelog": [
+    {
+      "name": "4.3.1",
+      "code": 111,
+      "date": "2026-12-12",
+      "notes": "修复部分手机启动闪退\n首页横幅通知可以点开查看详情\n云端请求与车况刷新优化"
+    },
     {
       "name": "4.3.0",
       "code": 110,
@@ -163,6 +170,6 @@
       "notes": "更名为 Coco Key\n邀请码激活\n自动检查并安装更新"
     }
   ],
-  "seq": 1796991136,
-  "rev": 28
+  "seq": 1797008343,
+  "rev": 29
 }
