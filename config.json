@@ -30,7 +30,7 @@
     ]
   },
   "killCloud": false,
-  "message": "想让 App 支持你的车型和颜色？点这里告诉我们",
+  "message": "想让 App 支持你的车型和颜色？点这里告诉我们\n（今晚24点关闭此问卷，未填写的视为不需要修改车模）",
   "messageUrl": "https://tally.so/r/RWz0eJ",
   "codes": [
     "9e23200a736e427797c22ef46511296fd8416f4a47222b9aa90bc6ec569e2f4a"
@@ -188,6 +188,6 @@
       "notes": "更名为 Coco Key\n邀请码激活\n自动检查并安装更新"
     }
   ],
-  "seq": 1797013205,
-  "rev": 32
+  "seq": 1797065601,
+  "rev": 33
 }
