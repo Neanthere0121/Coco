@@ -234,6 +234,18 @@
       "notes": "更名为 Coco Key\n邀请码激活\n自动检查并安装更新"
     }
   ],
-  "seq": 1797319967,
-  "rev": 43
+  "seq": 1797324985,
+  "rev": 44,
+  "iosBeta": {
+    "name": "0.3.6 Beta1.1",
+    "build": 13,
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@ios-v0.3.6-beta1.1/CocoKey-ios-0.3.6-beta1.1.ipa",
+    "sha256": "2cc0beb49cd2e67e792d4b447c0d90358a3832074f8dbe80fe99daff4b4ac7f5",
+    "minOS": "15.0",
+    "channel": "preview",
+    "notes": "测试版，只发给你：\n修复首页云端解锁、远程启动点「确认」后没有反应的问题\n修复车模云空间点「下载并使用」后没有反应的问题\n修复「在地图上看车」选了地图没有反应的问题，现在直接列出可用的地图\n日志记录更完整，出问题时请在 设置 → 反馈问题 附上日志"
+  },
+  "betaDevices": [
+    "110866ed6d77"
+  ]
 }
