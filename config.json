@@ -246,8 +246,23 @@
     }
   ],
   "betaDevices": [
-    "110866ed6d77"
+    "0acb478b8fca",
+    "10055a2c32c6",
+    "110866ed6d77",
+    "1aa6580cd079",
+    "43f20931d081",
+    "442521a78176",
+    "a143c8a26103",
+    "b3db3e8d194a",
+    "fedc4744f192"
   ],
-  "seq": 1797328238,
-  "rev": 46
+  "seq": 1797411874,
+  "rev": 47,
+  "androidBeta": {
+    "latest": 117,
+    "name": "4.3.7-beta1",
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.3.7-beta1/CocoKey-4.3.7-beta1.apk",
+    "sha256": "b8fa5d4f3c8eb5e179e58120e9f4abe26fa8122c358d3cd008392618493db462",
+    "notes": "内测版\n- 修复熄屏放兜里走近车时不自动连车、要掏手机才解锁的问题（反馈 #XSRUF6；反馈 #ZU7NC9；反馈 #8PDZKA；反馈 #CHTRXU）\n- 修复关过一次手机蓝牙后不再自动连车的问题（反馈 #BM6CFS；反馈 #D2M4NM）\n- 20 款车：不再发送车不支持的无感开关命令，修复之后锁车被车拒绝的问题（反馈 #2YRYN3）\n- 20 款车：新增「App 代管无感（实验）」，在设置里打开后靠近自动解锁、走远自动落锁（反馈 #XKXK4C；反馈 #RWQTWH；反馈 #JEXZ3B）\n- 修复天窗关闭仍显示打开、行程地图显示不全、车模车牌、首页标题闪烁（反馈 #NYPNZ8；反馈 #WR3U94；反馈 #MAQ4NH；反馈 #F7HQK4）"
+  }
 }
