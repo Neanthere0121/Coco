@@ -99,7 +99,115 @@
     ]
   },
   "models": {
-    "space": true
+    "space": true,
+    "scenes": {
+      "base": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@scenes-s1/scenes/",
+      "n": [
+        {
+          "id": "studio",
+          "name": "暗夜影棚",
+          "file": "studio-a6857f01.jpg",
+          "sha256": "a6857f0144f2bacf1d203bc2765bc21db76d1c06b94a2b08ff7185421eaa5e26",
+          "bytes": 11943
+        },
+        {
+          "id": "moonlit",
+          "name": "月夜山脉",
+          "file": "moonlit-2afc58cd.jpg",
+          "sha256": "2afc58cdd81e319256a9abb59eb9408c311a788530f435e1991f97f5e69ddf8b",
+          "bytes": 23524
+        },
+        {
+          "id": "aurora",
+          "name": "极光夜湖",
+          "file": "aurora-6397dd17.jpg",
+          "sha256": "6397dd1799681a038aa6292b030860b007496ffee6bd85aa6608fc92172ad239",
+          "bytes": 20849
+        },
+        {
+          "id": "christmas",
+          "name": "圣诞冬夜",
+          "file": "christmas-7ce78b78.jpg",
+          "sha256": "7ce78b782e378999354cb6478d6696ba318ccd56f6abe63c3b24cddbeea897ad",
+          "bytes": 55944,
+          "snow": 1
+        },
+        {
+          "id": "spring-festival",
+          "name": "春节灯笼",
+          "file": "spring-festival-eed04333.jpg",
+          "sha256": "eed04333392f66f5c4f58bf3d4fd85a4e976ec53478eb52c7dec596609fd0f6e",
+          "bytes": 60658
+        },
+        {
+          "id": "mid-autumn",
+          "name": "中秋满月",
+          "file": "mid-autumn-ae8ab4c5.jpg",
+          "sha256": "ae8ab4c57dfa4f88bf484a4f4ff498579af0fc0a5961c0eed385b0a3c8ad5b7f",
+          "bytes": 23884
+        }
+      ],
+      "d": [
+        {
+          "id": "salt-lake",
+          "name": "晨雾盐湖",
+          "file": "salt-lake-d1a9805c.jpg",
+          "sha256": "d1a9805c1097381c3cbbadac4c2fc21c4d3e8fae4310bc5b3105c5a95ea19219",
+          "bytes": 13114
+        },
+        {
+          "id": "dawn",
+          "name": "霞光晨曦",
+          "file": "dawn-2780b00b.jpg",
+          "sha256": "2780b00bd05855fde7bfff70f26c8b7ecc0a05d739529738765fa1bee1d3dffd",
+          "bytes": 10284
+        }
+      ]
+    },
+    "rear": {
+      "def": {
+        "keys": [
+          [
+            0.37,
+            0.62,
+            0.19,
+            0.29
+          ],
+          [
+            0.575,
+            0.62,
+            0.19,
+            0.29
+          ],
+          [
+            0.78,
+            0.62,
+            0.19,
+            0.29
+          ]
+        ],
+        "car": [
+          0.37,
+          0.25,
+          0.6,
+          0.33
+        ],
+        "range": [
+          0.37,
+          0.07,
+          0.32,
+          0.15
+        ],
+        "state": [
+          0.7,
+          0.07,
+          0.27,
+          0.15
+        ],
+        "round": 0.08,
+        "bg": "#000000"
+      }
+    }
   },
   "killCloud": false,
   "message": "",
@@ -332,8 +440,8 @@
       "notes": "更名为 Coco Key\n邀请码激活\n自动检查并安装更新"
     }
   ],
-  "seq": 1797998737,
-  "rev": 70,
+  "seq": 1798016271,
+  "rev": 71,
   "betaDevices": [
     "45420c7c13a2"
   ],
