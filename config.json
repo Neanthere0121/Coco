@@ -332,8 +332,8 @@
       "notes": "更名为 Coco Key\n邀请码激活\n自动检查并安装更新"
     }
   ],
-  "seq": 1797994402,
-  "rev": 69,
+  "seq": 1797998737,
+  "rev": 70,
   "betaDevices": [
     "45420c7c13a2"
   ],
@@ -345,10 +345,10 @@
     "notes": "行程详情新增地图诊断。请依次选择原始模式、软件绘制、关闭圆角裁切、独立全屏和画布刻度。每次等待两秒并拖动地图，最后通过反馈附上完整日志，注明哪些模式能正常显示。"
   },
   "androidLonghorn": {
-    "latest": 1303,
+    "latest": 1304,
     "name": "5.0.0_Alpha1",
-    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v5.0.0_Alpha1-1303/CocoKey-5.0.0_Alpha1-1303.apk",
-    "sha256": "789e2f938ae25126b1c4815fb216cee5cdabfae291a96b2d07903f13a670e33b",
-    "notes": "背屏改为通过 Shizuku 打开，因为小米不让普通 App 使用背屏。\n先安装并启动 Shizuku，再到“设置 → 背屏”里授权并显示。\n首次测试请保持手机解锁。背屏上的键会真的控车。\n还没有在小米 17 Pro 上验证，测完请点“复制测试结果”发回来。"
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v5.0.0_Alpha1-1304/CocoKey-5.0.0_Alpha1-1304.apk",
+    "sha256": "288f6ee7fb4246838f419554211aff0e66e9ab567a6bb3d66b0dd4cafc60cc88",
+    "notes": "修复 Shizuku 已启动，但背屏页面仍提示先启动服务的问题。\n修复系统没有放行背屏时，找不到 Shizuku 授权入口的问题。\n修复 Shizuku 刚启动时可能误报版本太旧的问题。\n授权没成功时，会说明原因和下一步。\n安卓 17 上，Shizuku 13.6.0 的“应用管理”是空的，这是它的已知问题，直接在弹窗里允许即可。\n还没有在小米手机上验证。测完请在“设置 → 背屏”点“复制测试结果”发回来。背屏上的键会真的控车。"
   }
 }
