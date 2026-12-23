@@ -332,8 +332,8 @@
       "notes": "更名为 Coco Key\n邀请码激活\n自动检查并安装更新"
     }
   ],
-  "seq": 1797954170,
-  "rev": 68,
+  "seq": 1797994402,
+  "rev": 69,
   "betaDevices": [
     "45420c7c13a2"
   ],
@@ -343,5 +343,12 @@
     "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v4.3.9-map1/CocoKey-4.3.9-map1.apk",
     "sha256": "c6678f8bcb54416b3423c7d1aa6e1c21f9b3625180e125d923b72f17fd04a8fe",
     "notes": "行程详情新增地图诊断。请依次选择原始模式、软件绘制、关闭圆角裁切、独立全屏和画布刻度。每次等待两秒并拖动地图，最后通过反馈附上完整日志，注明哪些模式能正常显示。"
+  },
+  "androidLonghorn": {
+    "latest": 1303,
+    "name": "5.0.0_Alpha1",
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v5.0.0_Alpha1-1303/CocoKey-5.0.0_Alpha1-1303.apk",
+    "sha256": "789e2f938ae25126b1c4815fb216cee5cdabfae291a96b2d07903f13a670e33b",
+    "notes": "背屏改为通过 Shizuku 打开，因为小米不让普通 App 使用背屏。\n先安装并启动 Shizuku，再到“设置 → 背屏”里授权并显示。\n首次测试请保持手机解锁。背屏上的键会真的控车。\n还没有在小米 17 Pro 上验证，测完请点“复制测试结果”发回来。"
   }
 }
