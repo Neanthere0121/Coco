@@ -10,16 +10,16 @@
   },
   "ios": {
     "name": "0.4.0 Beta1",
-    "build": 23,
-    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@ios-v0.4.0-beta1/CocoKey-ios-0.4.0-beta1.ipa",
-    "sha256": "5848513530f0c32013016349a4756ce88422ac42b14cfeaf5b42aea3329a2497",
+    "build": 24,
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@ios-v0.4.0-beta1-24/CocoKey-ios-0.4.0-beta1.ipa",
+    "sha256": "d15cd5e618a2001ada09dea487147c9088997ca92a2d33e3e4e9c7e2aa4a43ba",
     "minOS": "15.0",
-    "notes": "- 修复信号弱时，车还在回应、连接快完成却被 App 提前断开的问题。现在只要车还在回应就继续等，最多等 10 秒。（反馈 #T5U87T）",
+    "notes": "- 修复信号弱时，车还在回应、连接快完成却被 App 提前断开的问题。现在只要车还在回应就继续等，最多等 10 秒。（反馈 #T5U87T）\n- 修复部分车型油量条显示偏低的问题，现在按每台车自己的油箱容量计算。（反馈 #PDUUUQ）",
     "changelog": [
       {
         "name": "0.4.0 Beta1",
-        "notes": "- 修复信号弱时，车还在回应、连接快完成却被 App 提前断开的问题。现在只要车还在回应就继续等，最多等 10 秒。（反馈 #T5U87T）",
-        "build": 23
+        "notes": "- 修复信号弱时，车还在回应、连接快完成却被 App 提前断开的问题。现在只要车还在回应就继续等，最多等 10 秒。（反馈 #T5U87T）\n- 修复部分车型油量条显示偏低的问题，现在按每台车自己的油箱容量计算。（反馈 #PDUUUQ）",
+        "build": 24
       },
       {
         "name": "0.4.0",
@@ -446,8 +446,8 @@
       "notes": "更名为 Coco Key\n邀请码激活\n自动检查并安装更新"
     }
   ],
-  "seq": 1798039613,
-  "rev": 72,
+  "seq": 1798041971,
+  "rev": 73,
   "betaDevices": [
     "45420c7c13a2"
   ],
