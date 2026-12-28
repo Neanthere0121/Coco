@@ -114,11 +114,11 @@
     ]
   },
   "androidLonghorn": {
-    "latest": 2014,
-    "name": "5.0.0_Alpha4",
-    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v5.0.0_Alpha4-2014/CocoKey-5.0.0_Alpha4-2014.apk",
-    "sha256": "640923c44b06e8dda8ad6d5c5fc9b3093d8928f3b25dedf7a97f2316ecc7b74e",
-    "notes": "小米、红米手机锁屏后会重新开始等车，改善走近不解锁、一亮屏才解锁的问题；信号太弱时先等车更近一点再连。（反馈 #7WMAG5；反馈 #ZNZDMT；反馈 #TDDJTX）\n打开 App 就立即找车：快速搜索和连接各试三次，不行再转回省电等车。\n修复偶尔显示已连接，但蓝牙解锁和锁车都没反应的问题；万一再遇到，会自动断开重连。\n远程启动后走到车旁，自动解锁更快，解锁距离不变。\n车模云空间读取时显示进度，网络较慢时会提示稍等。（反馈 #8P7ZNA；反馈 #JPC8SY）\n小米背屏换成 Longhorn 样式：车居中，按键更大。\n减少几种闪退，包括没有授权或没有钥匙时启动后台连接。"
+    "latest": 2015,
+    "name": "5.0.0_Alpha5",
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v5.0.0_Alpha5-2015/CocoKey-5.0.0_Alpha5-2015.apk",
+    "sha256": "57a7dbaaf73ba3a7dea0c835baf9569c97a0eec6aa40bc30d5c6ae1d0fd1c7a4",
+    "notes": "修复小米背屏打不开，或画面卡在正面屏幕的问题，已在小米 17 Pro Max 上测过。仍要先装好并启动 Shizuku。（反馈 #4YNSR3；反馈 #579WGY；反馈 #CZWNTE）\n背屏换成和首页一样的 3D 车模与背景，铺满整块屏幕，车和按键会避开镜头；左右滑动可以旋转车模，松手后自动转回。\n背屏按键可以自定义：解锁/上锁、启动/熄火、尾门、寻车、车窗、空调，最多选三个。除上锁外都要连按两下。\n背屏页新增“开始背屏诊断”：逐项测试打开方式，测完可以直接发送结果。\n没有蓝牙钥匙时，在背屏或桌面小组件上解锁、上锁会直接提示先获取或导入钥匙。"
   },
   "iosLonghorn": {
     "name": "1.0.0_Alpha2",
@@ -498,6 +498,6 @@
   "betaDevices": [
     "45420c7c13a2"
   ],
-  "seq": 1798443109,
-  "rev": 86
+  "seq": 1798449904,
+  "rev": 87
 }
