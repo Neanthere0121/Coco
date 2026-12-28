@@ -109,11 +109,11 @@
     ]
   },
   "androidLonghorn": {
-    "latest": 2012,
-    "name": "5.0.0_Alpha3",
-    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v5.0.0_Alpha3-2012/CocoKey-5.0.0_Alpha3-2012.apk",
-    "sha256": "3f8aa6ad155d1c909f388c521673ae28aac0322268217e79a0742608eef58cb7",
-    "notes": "修复新安装的手机保存不了蓝牙钥匙的问题。（反馈 #XWWTDC）\n小米背屏：系统不让直接打开时，改为先在主屏打开再移到背屏。这是试验做法，不是每台都行。（反馈 #579WGY；反馈 #CZWNTE；反馈 #4YNSR3）\n远程启动中车不接受解锁时，会提示先熄火再解锁。（反馈 #XCM5FP）"
+    "latest": 2014,
+    "name": "5.0.0_Alpha4",
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v5.0.0_Alpha4-2014/CocoKey-5.0.0_Alpha4-2014.apk",
+    "sha256": "640923c44b06e8dda8ad6d5c5fc9b3093d8928f3b25dedf7a97f2316ecc7b74e",
+    "notes": "小米、红米手机锁屏后会重新开始等车，改善走近不解锁、一亮屏才解锁的问题；信号太弱时先等车更近一点再连。（反馈 #7WMAG5；反馈 #ZNZDMT；反馈 #TDDJTX）\n打开 App 就立即找车：快速搜索和连接各试三次，不行再转回省电等车。\n修复偶尔显示已连接，但蓝牙解锁和锁车都没反应的问题；万一再遇到，会自动断开重连。\n远程启动后走到车旁，自动解锁更快，解锁距离不变。\n车模云空间读取时显示进度，网络较慢时会提示稍等。（反馈 #8P7ZNA）\n小米背屏换成 Longhorn 样式：车居中，按键更大。\n减少几种闪退，包括没有授权或没有钥匙时启动后台连接。（反馈 #JPC8SY）"
   },
   "models": {
     "space": true,
@@ -472,6 +472,6 @@
   "betaDevices": [
     "45420c7c13a2"
   ],
-  "seq": 1798384826,
-  "rev": 82
+  "seq": 1798438555,
+  "rev": 83
 }
