@@ -114,11 +114,11 @@
     ]
   },
   "androidLonghorn": {
-    "latest": 2015,
-    "name": "5.0.0_Alpha5",
-    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v5.0.0_Alpha5-2015/CocoKey-5.0.0_Alpha5-2015.apk",
-    "sha256": "57a7dbaaf73ba3a7dea0c835baf9569c97a0eec6aa40bc30d5c6ae1d0fd1c7a4",
-    "notes": "修复小米背屏打不开，或画面卡在正面屏幕的问题，已在小米 17 Pro Max 上测过。仍要先装好并启动 Shizuku。（反馈 #4YNSR3；反馈 #579WGY；反馈 #CZWNTE）\n背屏换成和首页一样的 3D 车模与背景，铺满整块屏幕，车和按键会避开镜头；左右滑动可以旋转车模，松手后自动转回。\n背屏按键可以自定义：解锁/上锁、启动/熄火、尾门、寻车、车窗、空调，最多选三个。除上锁外都要连按两下。\n背屏页新增“开始背屏诊断”：逐项测试打开方式，测完可以直接发送结果。\n没有蓝牙钥匙时，在背屏或桌面小组件上解锁、上锁会直接提示先获取或导入钥匙。"
+    "latest": 2016,
+    "name": "5.0.0_Alpha6",
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v5.0.0_Alpha6-2016/CocoKey-5.0.0_Alpha6-2016.apk",
+    "sha256": "0dac4fd666de16439664f3da09008232b48a5c0a2e5221bb19fe802b76901e8a",
+    "notes": "改善背屏显示一会儿就熄掉、或回到系统背屏的问题：用 Shizuku 打开后，会让背屏保持亮着；手机熄屏再解锁，画面会自动回来。\n修复车窗通风时，车模画成全部打开的问题；现在只开一条缝。"
   },
   "iosLonghorn": {
     "name": "1.0.0_Alpha2",
@@ -498,6 +498,6 @@
   "betaDevices": [
     "45420c7c13a2"
   ],
-  "seq": 1798449904,
-  "rev": 87
+  "seq": 1798451706,
+  "rev": 88
 }
