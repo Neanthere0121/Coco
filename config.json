@@ -252,7 +252,7 @@
     }
   },
   "killCloud": false,
-  "message": "",
+  "message": "2027 新年快乐",
   "messageUrl": "",
   "codes": [
     "9e23200a736e427797c22ef46511296fd8416f4a47222b9aa90bc6ec569e2f4a"
@@ -515,6 +515,6 @@
   "betaDevices": [
     "45420c7c13a2"
   ],
-  "seq": 1798732825,
-  "rev": 91
+  "seq": 1798733438,
+  "rev": 92
 }
