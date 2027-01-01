@@ -262,8 +262,7 @@
     }
   },
   "killCloud": false,
-  "message": "2027 新年快乐",
-  "messageUrl": "",
+  "message": "",
   "codes": [
     "9e23200a736e427797c22ef46511296fd8416f4a47222b9aa90bc6ec569e2f4a"
   ],
@@ -531,8 +530,8 @@
   "betaDevices": [
     "45420c7c13a2"
   ],
-  "seq": 1798808653,
-  "rev": 96,
+  "seq": 1798817256,
+  "rev": 97,
   "androidBeta": {
     "latest": 2020,
     "name": "5.0.1.1",
