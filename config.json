@@ -530,8 +530,8 @@
   "betaDevices": [
     "45420c7c13a2"
   ],
-  "seq": 1798825181,
-  "rev": 98,
+  "seq": 1798825350,
+  "rev": 99,
   "androidBeta": {
     "latest": 2021,
     "name": "5.0.1.2",
@@ -540,11 +540,11 @@
     "notes": "- 为以后的“完全自定义车模”做准备，入口暂时不显示，现有功能没有变化。"
   },
   "iosBeta": {
-    "name": "5.0.0.1",
-    "build": 52,
-    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@ios-v5.0.0.1/CocoKey-ios-5.0.0.1.ipa",
-    "sha256": "b69b25542084abe3ff36880fb14821f7cd0d0d44c6565f2a73c2d1e0ff183fc6",
+    "name": "5.0.0.2",
+    "build": 53,
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@ios-v5.0.0.2/CocoKey-ios-5.0.0.2.ipa",
+    "sha256": "3b317e9f8982a4b43bb896a57665dcddc228c39451db4db9492b602a9c91b559",
     "minOS": "15.0",
-    "notes": "- 用自选照片或必应壁纸做背景时，车身反射更柔和，不再映出杂乱的彩色条纹。\n- 车前地面的倒影更柔和，不再只剩轮毂和几条亮边。"
+    "notes": "- 为以后的“完全自定义车模”做准备，入口暂时不显示，现有功能没有变化。"
   }
 }
