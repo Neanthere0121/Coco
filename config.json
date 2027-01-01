@@ -531,6 +531,13 @@
   "betaDevices": [
     "45420c7c13a2"
   ],
-  "seq": 1798801567,
-  "rev": 94
+  "seq": 1798808637,
+  "rev": 95,
+  "androidBeta": {
+    "latest": 2020,
+    "name": "5.0.1.1",
+    "url": "https://fastly.jsdelivr.net/gh/Neanthere0121/Coco@v5.0.1.1/CocoKey-5.0.1.1.apk",
+    "sha256": "d0675f0fd6fddb41c7cba7b8b4be3197cfc80510386921c44ee925cdc4ee7c8f",
+    "notes": "- 用自选照片或必应壁纸做背景时，车身反射更柔和，不再映出杂乱的彩色条纹。\n- 车前地面的倒影更柔和，不再只剩轮毂和几条亮边。\n- 3D 车模更清晰，较新的手机更明显。如果转动车模时卡顿或发烫，请用「反馈问题」告诉我们。"
+  }
 }
