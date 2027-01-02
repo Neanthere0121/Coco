@@ -262,7 +262,7 @@
     }
   },
   "killCloud": false,
-  "message": "5.0版本已上线，之前版本存在的车控问题可能已解决，如再次出现可重新反馈",
+  "message": "老款车型远程启动无法解锁，点击填写问卷>",
   "codes": [
     "9e23200a736e427797c22ef46511296fd8416f4a47222b9aa90bc6ec569e2f4a"
   ],
@@ -530,8 +530,8 @@
   "betaDevices": [
     "45420c7c13a2"
   ],
-  "seq": 1798863509,
-  "rev": 100,
+  "seq": 1798866093,
+  "rev": 101,
   "androidBeta": {
     "latest": 2021,
     "name": "5.0.1.2",
@@ -547,5 +547,6 @@
     "minOS": "15.0",
     "notes": "- 为以后的“完全自定义车模”做准备，入口暂时不显示，现有功能没有变化。"
   },
-  "bannerId": "bee40da77337008e"
+  "bannerId": "b59887b2320b1a55",
+  "messageUrl": "https://tally.so/r/5XLPp6"
 }
